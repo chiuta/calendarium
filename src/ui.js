@@ -289,6 +289,35 @@ function renderOutputs() {
   renderTerms();
 }
 
+/* ---------- export .ics: ziua aleasă, cu data ei în toate calendarele (eveniment de zi întreagă, local) ---------- */
+function icsEsc(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsFold(line) {
+  var out = [], cur = '', n = 0;
+  for (var ch of line) { var b = unescape(encodeURIComponent(ch)).length; if (n + b > 75) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; }
+  out.push(cur); return out;
+}
+function buildIcs(jd, L, now) {
+  var g = reg.gregorian.fromJD(jd), all = convertAll(reg, jd);
+  if (!g || g.year < 1 || g.year > 9999) return null;
+  var ymd = function (y, m, d) { return String(10000 + y).slice(1) + pad2(m) + pad2(d); };
+  var next = new Date(Date.UTC(2000, g.month - 1, g.day + 1)); next.setUTCFullYear(g.year + (next.getUTCFullYear() - 2000));
+  var d0 = ymd(g.year, g.month, g.day), d1 = ymd(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate());
+  var desc = [], title = '';
+  GROUPS.forEach(function (gr) { gr[1].forEach(function (id) { var d = all[id]; if (reg[id] && d) { var t = reg[id].format(d, L); desc.push(L.t('cal_' + id) + ': ' + t); if (id === state.cal) title = t; } }); });
+  var stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//fara-frontiere//CALENDARIUM//RO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:cal-' + d0 + '-' + state.cal + '@calendarium', 'DTSTAMP:' + stamp,
+    'DTSTART;VALUE=DATE:' + d0, 'DTEND;VALUE=DATE:' + d1, 'SUMMARY:' + icsEsc(title || d0), 'DESCRIPTION:' + icsEsc(desc.join('\n')), 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR'];
+  return lines.reduce(function (a, l) { return a.concat(icsFold(l)); }, []).join('\r\n') + '\r\n';
+}
+function exportIcs() {
+  var txt = buildIcs(state.jd, cur.L, new Date());
+  if (!txt) { setMessage(cur.L.t('ics_range'), true); return; }
+  setMessage('', false);
+  var u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a');
+  a.href = u; a.download = 'calendarium-' + txt.match(/DTSTART;VALUE=DATE:(\d{8})/)[1] + '.ics'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+}
+
 /* ---------- copiere ---------- */
 function copyText(text, btn) {
   var label = btn.textContent;
@@ -314,7 +343,7 @@ function mount(el, lang) {
     '<form class="cal-form" novalidate><h3>' + esc(L.t('h_conv')) + '</h3><div class="cal-row"><label class="cal-f" for="cal-sel"><span>' + esc(L.t('lbl_cal')) + '</span><select id="cal-sel" class="sel cal-inp">' + sel + '</select></label>' +
     '<div class="cal-fields" id="cal-fields"></div><button type="button" class="btn" id="cal-today">' + esc(L.t('today')) + '</button></div>' +
     '<p class="note">' + esc(L.t('hint_year')) + '</p><p class="note cal-caution" id="cal-caution"></p><p class="cal-msg" id="cal-msg" role="status" aria-live="polite"></p></form>' +
-    '<h3>' + esc(L.t('h_res')) + '</h3><ul class="cal-chips" id="cal-chips"></ul><div class="tblw"><table class="tbl cal-res" id="cal-res"></table></div>';
+    '<h3>' + esc(L.t('h_res')) + '</h3><ul class="cal-chips" id="cal-chips"></ul><div class="tblw"><table class="tbl cal-res" id="cal-res"></table></div><p><button type="button" class="btn" id="cal-ics">' + esc(L.t('ics')) + '</button></p>';
   // carduri suplimentare, puse imediat după cardul aplicației
   var extra = [['cal-grid-card', 'cal-grid-h', L.t('h_grid'), '<div id="cal-gridbox"></div>'], ['cal-ro-card', 'cal-ro-h', L.t('h_ro'), '<div id="cal-robox"></div>'],
     ['cal-terms-card', 'cal-terms-h', fmt(L.t('h_terms'), reg.gregorian.fromJD(state.jd).year), '<div id="cal-termsbox"></div>'], ['cal-atlas-card', 'cal-atlas-h', L.t('h_atlas'), '<div id="cal-atlasbox"></div>'], ['cal-lim-card', 'cal-lim-h', L.t('h_limits'), '<div id="cal-limbox"></div>']];
@@ -325,6 +354,7 @@ function mount(el, lang) {
   el.querySelector('#cal-fields').addEventListener('input', onFieldsChange);
   el.querySelector('#cal-fields').addEventListener('change', onFieldsChange);
   el.querySelector('#cal-fields').addEventListener('paste', onPaste);
+  el.querySelector('#cal-ics').addEventListener('click', exportIcs);
   el.querySelector('#cal-today').addEventListener('click', function () { state.jd = todayJD(); saveState(); fillFields(); renderOutputs(); });
   el.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('.cal-copy') : null; if (b) copyText(b.getAttribute('data-text'), b); });
   var gb = document.getElementById('cal-gridbox');

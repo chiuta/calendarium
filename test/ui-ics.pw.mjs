@@ -1,0 +1,26 @@
+// Export .ics al zilei alese (Playwright; nu rulează în `npm test`). Rulare: node test/ui-ics.pw.mjs
+import {createRequire} from 'module'; import path from 'node:path'; import fs from 'node:fs'; import {fileURLToPath} from 'node:url';
+const require = createRequire(process.env.PW_ROOT || import.meta.url); const {chromium} = require('playwright');
+const APP = 'file://' + path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'index.html');
+let pass = 0, fail = 0; const ok = (c, n, i) => { if (c) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (i === undefined ? '' : ' ' + JSON.stringify(i).slice(0, 400))); } };
+const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
+const ctx = await b.newContext({viewport: {width: 1280, height: 900}, acceptDownloads: true, locale: 'en-US'});
+const net = []; await ctx.route(/^https?:/, r => { net.push(r.request().url()); r.abort(); });
+const p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (/Content Security Policy|Refused to/i.test(m.text())) errs.push(m.text()); });
+await p.goto(APP); await p.waitForTimeout(1500);
+await p.waitForSelector('#cal-ics');
+const sel = await p.$('#cal-sel'); await p.selectOption('#cal-sel', 'gregorian');
+const f = await p.$$('#cal-fields input, #cal-fields select');
+const ids = await p.$$eval('#cal-fields [data-f]', a => a.map(e => e.getAttribute('data-f')));
+await p.fill('#cal-fields [data-f="year"]', '2026'); await p.selectOption('#cal-fields [data-f="month"]', '12').catch(async () => p.fill('#cal-fields [data-f="month"]', '12')); await p.fill('#cal-fields [data-f="day"]', '31');
+await p.dispatchEvent('#cal-fields [data-f="day"]', 'change'); await p.waitForTimeout(300);
+const [dl] = await Promise.all([p.waitForEvent('download', {timeout: 8000}), p.click('#cal-ics')]);
+const txt = fs.readFileSync(await dl.path(), 'utf8');
+ok(dl.suggestedFilename() === 'calendarium-20261231.ics', 'nume fișier', dl.suggestedFilename());
+ok(/^BEGIN:VCALENDAR\r\n/.test(txt) && /END:VCALENDAR\r\n$/.test(txt) && /DTSTART;VALUE=DATE:20261231\r\n/.test(txt) && /DTEND;VALUE=DATE:20270101\r\n/.test(txt), 'structură + DTEND = ziua următoare (trecere de an)', txt.slice(0, 500));
+ok(txt.split('\r\n').every(l => Buffer.byteLength(l) <= 75), 'rânduri ≤ 75 de octeți');
+const unf = txt.replace(/\r\n /g, '');
+ok(/DESCRIPTION:[^\r]*Julian[^\r]*\\n[^\r]*Hebrew/i.test(unf) || /DESCRIPTION:[^\r]*Hebrew/i.test(unf), 'descrierea conține data în alte calendare', unf.match(/DESCRIPTION:[^\r]*/)?.[0].slice(0, 300));
+ok(/UID:cal-20261231-gregorian@calendarium/.test(txt), 'UID');
+ok(errs.length === 0 && net.length === 0, 'fără erori CSP / 0 cereri de rețea', [errs, net]);
+await b.close(); console.log(`${pass} reușite, ${fail} eșuate`); process.exit(fail ? 1 : 0);

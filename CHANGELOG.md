@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Unreleased]
 
+### Added
+- «Add this day to a calendar (.ics)»: downloads the chosen day as an all-day event whose description lists the date in every calendar (built locally, RFC 5545 folding by octets; Gregorian years 1–9999); text in eight languages; test `test/ui-ics.pw.mjs` (Playwright, run by hand). The translated changelogs are not updated yet.
+
 ## [0.2.1] - 2026-11-20
 
 ### Fixed

@@ -33,6 +33,8 @@ const rows = [
   ['r_week', 'Săptămâna ISO', 'ISO week', 'Semaine ISO', 'ISO-Woche', 'Semana ISO', 'Settimana ISO', 'ISO-hét', 'Semana ISO'],
   ['r_doy', 'Ziua din an', 'Day of the year', 'Jour de l’année', 'Tag des Jahres', 'Día del año', 'Giorno dell’anno', 'Az év napja', 'Dia do ano'],
   ['r_unix', 'Zile de la 1970-01-01', 'Days since 1970-01-01', 'Jours depuis 1970-01-01', 'Tage seit 1970-01-01', 'Días desde 1970-01-01', 'Giorni dal 1970-01-01', 'Napok 1970-01-01 óta', 'Dias desde 1970-01-01'],
+  ['ics', 'Adaugă ziua în calendar (.ics)', 'Add this day to a calendar (.ics)', 'Ajouter ce jour au calendrier (.ics)', 'Diesen Tag zum Kalender hinzufügen (.ics)', 'Añadir este día al calendario (.ics)', 'Aggiungi questo giorno al calendario (.ics)', 'A nap hozzáadása a naptárhoz (.ics)', 'Adicionar este dia ao calendário (.ics)'],
+  ['ics_range', 'Exportul .ics acceptă doar anii 1–9999 ai calendarului gregorian.', 'The .ics export only supports Gregorian years 1–9999.', 'L’export .ics ne prend en charge que les années grégoriennes 1–9999.', 'Der .ics-Export unterstützt nur gregorianische Jahre 1–9999.', 'La exportación .ics solo admite los años gregorianos 1–9999.', 'L’esportazione .ics supporta solo gli anni gregoriani 1–9999.', 'Az .ics-export csak az 1–9999. gregorián éveket támogatja.', 'A exportação .ics só suporta os anos gregorianos 1–9999.'],
   ['copy', 'Copiază', 'Copy', 'Copier', 'Kopieren', 'Copiar', 'Copia', 'Másolás', 'Copiar'],
   ['copied', 'Copiat', 'Copied', 'Copié', 'Kopiert', 'Copiado', 'Copiato', 'Másolva', 'Copiado'],
   ['g_civil', 'Calendare civile', 'Civil calendars', 'Calendriers civils', 'Zivile Kalender', 'Calendarios civiles', 'Calendari civili', 'Polgári naptárak', 'Calendários civis'],
