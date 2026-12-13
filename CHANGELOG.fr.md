@@ -4,6 +4,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Non publié
+
+- Nouveau : les résultats du convertisseur affichent « Par rapport à aujourd’hui » (nombre de jours signé), dans les 8 langues. Tests : `test/engine.test.mjs`, `test/ui-relative.e2e.mjs`.
+
 ## [Non publié]
 
 ## [0.2.1] - 2026-11-20

@@ -32,6 +32,8 @@ const rows = [
   ['r_wd', 'Ziua săptămânii', 'Weekday', 'Jour de la semaine', 'Wochentag', 'Día de la semana', 'Giorno della settimana', 'A hét napja', 'Dia da semana'],
   ['r_week', 'Săptămâna ISO', 'ISO week', 'Semaine ISO', 'ISO-Woche', 'Semana ISO', 'Settimana ISO', 'ISO-hét', 'Semana ISO'],
   ['r_doy', 'Ziua din an', 'Day of the year', 'Jour de l’année', 'Tag des Jahres', 'Día del año', 'Giorno dell’anno', 'Az év napja', 'Dia do ano'],
+  ['r_rel', 'Față de azi', 'Relative to today', 'Par rapport à aujourd’hui', 'Relativ zu heute', 'Respecto a hoy', 'Rispetto a oggi', 'A mai naphoz képest', 'Em relação a hoje'],
+  ['rel_unit', 'zile', 'days', 'jours', 'Tage', 'días', 'giorni', 'nap', 'dias'],
   ['r_unix', 'Zile de la 1970-01-01', 'Days since 1970-01-01', 'Jours depuis 1970-01-01', 'Tage seit 1970-01-01', 'Días desde 1970-01-01', 'Giorni dal 1970-01-01', 'Napok 1970-01-01 óta', 'Dias desde 1970-01-01'],
   ['copy', 'Copiază', 'Copy', 'Copier', 'Kopieren', 'Copiar', 'Copia', 'Másolás', 'Copiar'],
   ['copied', 'Copiat', 'Copied', 'Copié', 'Kopiert', 'Copiado', 'Copiato', 'Másolva', 'Copiado'],

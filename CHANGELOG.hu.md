@@ -4,6 +4,10 @@
 
 Formátum: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Kiadatlan
+
+- Új: az átváltó eredményei között megjelenik az „A mai naphoz képest” (előjeles napok száma), mind a 8 nyelven. Tesztek: `test/engine.test.mjs`, `test/ui-relative.e2e.mjs`.
+
 ## [Kiadatlan]
 
 ## [0.2.1] - 2026-11-20

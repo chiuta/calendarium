@@ -70,6 +70,7 @@ export function isoWeek(reg, jd) {
   const jan1 = jdnOf(g.toJD(ty, 1, 1));
   return { year: ty, week: Math.floor((thursday - jan1) / 7) + 1 };
 }
+export function daysFromToday(jd, todayJd) { return jdnOf(jd) - jdnOf(todayJd); }   // >0 în viitor, <0 în trecut
 export function unixDays(jd) { return Math.round(jd - JD_UNIX_EPOCH); }
 
 /* ---------- Paștele (computus) ---------- */

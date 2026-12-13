@@ -143,11 +143,12 @@ function onFieldsChange(ev) {
 
 /* ---------- rezultate ---------- */
 function chip(label, value) { return '<li><b>' + esc(value) + '</b>' + esc(label) + '</li>'; }
+function relText(n, L) { return (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n) + ' ' + L.t('rel_unit'); }
 function renderResults() {
   var L = cur.L, jd = state.jd, jdn = jdnOf(jd), all = convertAll(reg, jd);
   var iso = isoWeek(reg, jd);
   var chips = chip(L.t('r_jd'), jd.toFixed(1)) + chip(L.t('r_jdn'), String(jdn)) + chip(L.t('r_mjd'), mjdOf(jd).toFixed(1)) +
-    chip(L.t('r_wd'), L.list('wd')[weekdayOf(jdn)]) + chip(L.t('r_week'), iso.year + '-W' + pad2(iso.week)) + chip(L.t('r_doy'), String(dayOfYear(reg, jd))) + chip(L.t('r_unix'), String(unixDays(jd)));
+    chip(L.t('r_wd'), L.list('wd')[weekdayOf(jdn)]) + chip(L.t('r_week'), iso.year + '-W' + pad2(iso.week)) + chip(L.t('r_doy'), String(dayOfYear(reg, jd))) + chip(L.t('r_unix'), String(unixDays(jd))) + chip(L.t('r_rel'), relText(daysFromToday(jd, todayJD()), L));
   var rows = '';
   GROUPS.forEach(function (g) {
     var body = '';

@@ -131,3 +131,11 @@ test('parseLongCount', () => {
   assert.deepEqual(E.parseLongCount('1.5.2'), [0, 0, 1, 5, 2]);
   assert.deepEqual(E.parseLongCount(' 13 . 0 . 13 . 4 . 2 '.replace(/ \. /g, '.')), [13, 0, 13, 4, 2]);
 });
+
+test('daysFromToday: diferență în zile întregi, cu semn (viitor +, trecut −), ignoră ora din zi', () => {
+  assert.equal(E.daysFromToday(g(2026, 12, 25), g(2026, 12, 13)), 12);
+  assert.equal(E.daysFromToday(g(2026, 12, 1), g(2026, 12, 13)), -12);
+  assert.equal(E.daysFromToday(g(2026, 12, 13) + 0.75, g(2026, 12, 13)), 0);
+  assert.equal(E.daysFromToday(g(2027, 3, 1), g(2026, 3, 1)), 365);
+  assert.equal(E.daysFromToday(g(2028, 3, 1), g(2027, 3, 1)), 366);   // 29 februarie 2028
+});

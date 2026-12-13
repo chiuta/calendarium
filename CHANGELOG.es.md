@@ -4,6 +4,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Sin publicar
+
+- Novedad: los resultados del conversor muestran «Respecto a hoy» (número de días con signo), en los 8 idiomas. Pruebas: `test/engine.test.mjs`, `test/ui-relative.e2e.mjs`.
+
 ## [Sin publicar]
 
 ## [0.2.1] - 2026-11-20

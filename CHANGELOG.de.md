@@ -4,6 +4,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Unveröffentlicht
+
+- Neu: Die Ergebnisse des Umrechners zeigen „Relativ zu heute“ (vorzeichenbehaftete Tage) in allen 8 Sprachen. Tests: `test/engine.test.mjs`, `test/ui-relative.e2e.mjs`.
+
 ## [Unveröffentlicht]
 
 ## [0.2.1] - 2026-11-20
