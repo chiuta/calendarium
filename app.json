@@ -15,8 +15,8 @@
   "storageKeys": [
     "calendarium.state"
   ],
-  "sizeBytes": 486113,
-  "sha256": "ab894b56726ddd6dcf533b2d0f5245a23202d11d67d32fc3bdcda539a49d09e7",
+  "sizeBytes": 488551,
+  "sha256": "fc096a27434e3ec208a192d08245f493a64fc2adafb746690c5f39f06ce59cf0",
   "csp": {
     "present": true,
     "directives": {
