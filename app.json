@@ -15,13 +15,13 @@
   "storageKeys": [
     "calendarium.state"
   ],
-  "sizeBytes": 488551,
-  "sha256": "fc096a27434e3ec208a192d08245f493a64fc2adafb746690c5f39f06ce59cf0",
+  "sizeBytes": 488544,
+  "sha256": "6a36eb846e2ee68dba457ede79ebf39bfef25e743631212c3165e89dc9fe9efe",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "sha256×3",
       "img-src": "'self' data:",
       "base-uri": "'none'",
