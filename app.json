@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "calendarium",
   "name": "CALENDARIUM — An atlas and converter of the world's calendars, one plugin per calendar",
-  "version": "0.2.2",
-  "updated": "2026-11-30",
+  "version": "0.3.0",
+  "updated": "2026-12-26",
   "description": "An atlas and converter of the world's calendars, one plugin per calendar",
   "egress": [],
   "permissions": [
@@ -15,8 +15,8 @@
   "storageKeys": [
     "calendarium.state"
   ],
-  "sizeBytes": 488544,
-  "sha256": "6a36eb846e2ee68dba457ede79ebf39bfef25e743631212c3165e89dc9fe9efe",
+  "sizeBytes": 490544,
+  "sha256": "d4bfd2e0ef1b3e3062dc362568fbf64c98605031ec55a72df61425826275bf21",
   "csp": {
     "present": true,
     "directives": {
