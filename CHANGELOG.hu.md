@@ -6,6 +6,13 @@ Formátum: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](
 
 ## [Kiadatlan]
 
+## [0.3.1] - 2026-12-27
+
+- Month view: after typing a date, the first press on ‹ › (or on a «Copy» button) was lost, because leaving the field redrew the page between mouse down and up; the page is now redrawn only when the date really changed.
+- fff-kit 1.8.1: when the browser blocks or lacks storage (`localStorage`/`sessionStorage` throw or are missing), the page now starts with temporary in-memory storage instead of stopping; data is not kept after the page is closed.
+- fff-kit 1.8.1: the guide that enlarges small controls to 44 px now also measures the width of the page body and of the parent, so a row of buttons can no longer run off the screen (the group is left untouched when enlarging would make it too wide).
+- fff-kit 1.8.5: a nagyítósáv már nem takar el vezérlőket; az importálás megszakítása és a szinkronizálás már nem veszít adatot.
+
 ## [0.2.1] - 2026-11-20
 
 ### Javítva
